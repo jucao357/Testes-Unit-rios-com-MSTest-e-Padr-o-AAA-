@@ -9,9 +9,11 @@ namespace umfgcloud.loja.webapi
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            builder.Configuration.AddJsonFile("appsettings.json", false);
+            builder.Configuration.AddJsonFile("appsettings.json", optional: false);
+            var environment = builder.Environment.EnvironmentName;
+
             builder.Configuration
-                .AddJsonFile($"appsettings.{Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT")}.json", true);
+                .AddJsonFile($"appsettings.{environment}.json", true);
             // Add services to the container.
 
             builder.Services.AddAutenticacao(builder.Configuration);
